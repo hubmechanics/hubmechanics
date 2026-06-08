@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hub Mechanics — Agency-level HubSpot. Without the agency bill.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f2ede6;
+      --cream-dark: #e8e1d8;
+      --near-black: #1a1a1a;
+      --terracotta: #8c4a28;
+      --terracotta-light: #a85c36;
+      --blush: #e0c4b4;
+      --blush-light: #edddd3;
+      --white: #ffffff;
+      --text-muted: #6b5c52;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: var(--cream);
+      color: var(--near-black);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Yeseva One', serif;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(242, 237, 230, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(140, 74, 40, 0.1);
+    }
+
+    .nav-logo {
+      font-family: 'Yeseva One', serif;
+      font-size: 1.25rem;
+      color: var(--near-black);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--terracotta); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--near-black);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .nav-cta {
+      background: var(--terracotta) !important;
+      color: var(--white) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 4px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--terracotta-light) !important; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--blush);
+      opacity: 0.35;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .hero-bg-circle.c1 { width: 600px; height: 600px; top: -100px; right: -100px; }
+    .hero-bg-circle.c2 { width: 400px; height: 400px; bottom: -50px; left: 10%; opacity: 0.2; }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-heading {
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--near-black);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-heading em {
+      font-style: normal;
+      color: var(--terracotta);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--near-black);
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1.5px solid var(--near-black);
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      transform: translateY(-1px);
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 60px rgba(26, 26, 26, 0.08);
+      position: relative;
+    }
+
+    .hero-card-tag {
+      display: inline-block;
+      background: var(--blush-light);
+      color: var(--terracotta);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .hero-stat {
+      background: var(--cream);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .hero-stat-num {
+      font-family: 'Yeseva One', serif;
+      font-size: 1.75rem;
+      color: var(--terracotta);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .hero-card-quote {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--near-black);
+      font-weight: 500;
+      border-left: 3px solid var(--terracotta);
+      padding-left: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 6rem 5%; }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1rem;
+    }
+
+    .section-heading {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--near-black);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      max-width: 580px;
+    }
+
+    .section-header { margin-bottom: 3.5rem; }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(26,26,26,0.08);
+      border-color: var(--blush);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--blush-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.25rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: var(--near-black);
+    }
+
+    .service-card p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .service-price {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    /* ─── WHY US ─── */
+    #why-us { background: var(--cream); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .why-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2rem 2rem 2rem 1.75rem;
+      border-left: 4px solid var(--terracotta);
+      transition: transform 0.2s;
+    }
+
+    .why-card:hover { transform: translateY(-3px); }
+
+    .why-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.65rem;
+      color: var(--near-black);
+    }
+
+    .why-card p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    /* ─── CASE STUDIES ─── */
+    #case-studies { background: var(--near-black); }
+
+    #case-studies .section-label { color: var(--blush); }
+    #case-studies .section-heading { color: var(--white); }
+    #case-studies .section-sub { color: rgba(255,255,255,0.55); }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .case-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .case-card:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-4px);
+    }
+
+    .case-tag {
+      display: inline-block;
+      background: rgba(140,74,40,0.3);
+      color: var(--blush);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+    }
+
+    .case-card h3 {
+      font-size: 1.05rem;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .case-card p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 1.5rem;
+    }
+
+    .case-result {
+      background: rgba(140,74,40,0.2);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .case-result-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 0.35rem;
+    }
+
+    .case-result p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--cream); }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-left .section-sub { margin-bottom: 2.5rem; }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-detail-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--blush-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-text {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .contact-detail-text strong {
+      display: block;
+      color: var(--near-black);
+      margin-bottom: 0.1rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .contact-right {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 12px 40px rgba(26,26,26,0.06);
+    }
+
+    .contact-right h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-right p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--near-black);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--blush);
+      border-radius: 6px;
+      background: var(--cream);
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.875rem;
+      color: var(--near-black);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--terracotta);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      padding: 0.95rem;
+      border-radius: 6px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit:hover {
+      background: var(--terracotta-light);
+      transform: translateY(-1px);
+    }
+
+    .or-divider {
+      text-align: center;
+      margin: 1.5rem 0;
+      position: relative;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .or-divider::before, .or-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 38%;
+      height: 1px;
+      background: var(--blush);
+    }
+
+    .or-divider::before { left: 0; }
+    .or-divider::after { right: 0; }
+
+    .btn-book {
+      display: block;
+      width: 100%;
+      text-align: center;
+      border: 1.5px solid var(--terracotta);
+      color: var(--terracotta);
+      padding: 0.85rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-book:hover {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--near-black);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: 0.8rem;
+    }
+
+    footer a {
+      color: var(--blush);
+      text-decoration: none;
+    }
+
+    footer strong {
+      color: var(--white);
+      font-family: 'Yeseva One', serif;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .cases-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">The Hub <span>Mechanics</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#case-studies">Work</a></li>
+      <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-label">HubSpot Specialists</span>
+        <h1 class="hero-heading">Agency-level HubSpot.<br><em>Without the agency bill.</em></h1>
+        <p class="hero-sub">We set up, fix, and optimise HubSpot for small businesses and startups who need it done right — without paying for an agency's overhead.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Start a Project</a>
+          <a href="#services" class="btn-secondary">See Our Services</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span class="hero-card-tag">What clients say</span>
+        <p class="hero-card-quote">"Finally — someone who actually set up HubSpot the way our team works, not the way an agency assumes we work."</p>
+        <div class="hero-stat-grid">
+          <div class="hero-stat">
+            <div class="hero-stat-num">3×</div>
+            <div class="hero-stat-label">Faster pipeline visibility after setup</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-label">Automations still running post-handover</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">$0</div>
+            <div class="hero-stat-label">Agency retainer overhead</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">8+</div>
+            <div class="hero-stat-label">Years in sales & CRM operations</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-label">What We Do</span>
+        <h2 class="section-heading">HubSpot, handled end to end.</h2>
+        <p class="section-sub">From a messy CRM to a full automation stack — we build what your team will actually use.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <div class="service-icon">⚡</div>
+          <h3>HubSpot Automation</h3>
+          <p>Workflows, sequences, lead nurturing, and deal stage triggers built to run reliably — and actually keep running after we hand them over.</p>
+          <span class="service-price">From $80</span>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">🔗</div>
+          <h3>Zapier & Make Integrations</h3>
+          <p>Connect your tools — Typeform, Slack, Xero, Google Sheets — so your data flows where it needs to go without anyone copying and pasting.</p>
+          <span class="service-price">From $120</span>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">🧹</div>
+          <h3>CRM Setup & Cleanup</h3>
+          <p>Messy pipelines, duplicate contacts, properties nobody uses. We build something your team will actually want to use.</p>
+          <span class="service-price">From $100</span>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">📊</div>
+          <h3>Reporting & Dashboards</h3>
+          <p>Custom HubSpot dashboards so you can see your sales and pipeline performance at a glance — no spreadsheets required.</p>
+          <span class="service-price">From $100</span>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">🎯</div>
+          <h3>Sales & CS Operations</h3>
+          <p>Pipeline structure, follow-up systems, ticket workflows, SLA setup, and process documentation.</p>
+          <span class="service-price">From $100</span>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">🔄</div>
+          <h3>Monthly Retainer</h3>
+          <p>Ongoing HubSpot support, new builds, and optimisations as your business grows. No project too small.</p>
+          <span class="service-price">From $280/month</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why-us">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-label">Why The Hub Mechanics</span>
+        <h2 class="section-heading">HubSpot help that actually fits your budget — and your reality.</h2>
+        <p class="section-sub">We built this because we've been on the other side — where HubSpot feels expensive, confusing, and underused. We know what small businesses actually need.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card fade-up">
+          <h3>No Agency Overhead</h3>
+          <p>You get senior-level HubSpot work without paying for an agency's account managers, fancy offices, or inflated retainers. Just the work, done well.</p>
+        </div>
+        <div class="why-card fade-up">
+          <h3>We've Lived the Problem</h3>
+          <p>This wasn't built by consultants who read the manual. It was built by someone who ran into the same HubSpot walls you're hitting right now — and figured out how to get through them.</p>
+        </div>
+        <div class="why-card fade-up">
+          <h3>Practical, Not Theoretical</h3>
+          <p>No jargon, no fluff. Just setups that work, automations that run, and a CRM that finally makes sense for your team — the day after we hand it over.</p>
+        </div>
+        <div class="why-card fade-up">
+          <h3>You're Not Locked In</h3>
+          <p>No retainer traps or long-term contracts required. Start with what you need. Scale when you're ready. We're here when it makes sense for your business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="case-studies">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-label">Our Work</span>
+        <h2 class="section-heading">Real setups. Real results.</h2>
+        <p class="section-sub">A look at what we've built for businesses like yours.</p>
+      </div>
+      <div class="cases-grid">
+        <div class="case-card fade-up">
+          <span class="case-tag">Automation + Integration</span>
+          <h3>Full HubSpot Stack for a US Creative Agency</h3>
+          <p>A growing creative agency had leads coming in through Typeform with no system to track or follow up. Manual processes, no pipeline visibility, and zero automation.</p>
+          <div class="case-result">
+            <div class="case-result-label">What we delivered</div>
+            <p>Typeform → HubSpot integration via Zapier, welcome email automation, deal stage progression workflows, and 20+ custom properties — fully handed over and running.</p>
+          </div>
+        </div>
+        <div class="case-card fade-up">
+          <span class="case-tag">CRM Setup</span>
+          <h3>Pipeline Restructure for a UK Childcare Group</h3>
+          <p>Three-branch operation with no consistent sales pipeline, duplicate contacts, and no way to track enquiries from first contact to enrolment.</p>
+          <div class="case-result">
+            <div class="case-result-label">What we delivered</div>
+            <p>Full CRM restructure, custom pipeline with deal stages, sibling deal routing logic, and a sales dashboard with Slack notifications for the team.</p>
+          </div>
+        </div>
+        <div class="case-card fade-up">
+          <span class="case-tag">Coming Soon</span>
+          <h3>Your Business Here</h3>
+          <p>We're selective about who we work with — not because we're precious, but because we want to do the work properly. If this sounds like you, let's talk.</p>
+          <div class="case-result">
+            <div class="case-result-label">Sound familiar?</div>
+            <p>HubSpot half-set-up, automations that don't fire, data you can't trust — we've seen it all and we know how to fix it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-inner">
+        <div class="contact-left fade-up">
+          <span class="section-label">Get In Touch</span>
+          <h2 class="section-heading">Let's scope your project.</h2>
+          <p class="section-sub">Not sure what you need? That's fine — tell us where you're stuck and we'll figure out the right starting point together.</p>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🌍</div>
+            <div class="contact-detail-text">
+              <strong>Based in</strong>
+              Philippines — serving UK, US & global clients
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">⏱️</div>
+            <div class="contact-detail-text">
+              <strong>Response time</strong>
+              Within 1–2 business days
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📅</div>
+            <div class="contact-detail-text">
+              <strong>Prefer a call?</strong>
+              Book a free 30-min discovery call below
+            </div>
+          </div>
+        </div>
+        <div class="contact-right fade-up">
+          <h3>Send us a message</h3>
+          <p>Fill this in and we'll get back to you with next steps — no hard sell, just a conversation.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Jane" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Business Email</label>
+            <input type="email" placeholder="jane@yourcompany.com" />
+          </div>
+          <div class="form-group">
+            <label>What do you need help with?</label>
+            <select>
+              <option value="">Select a service...</option>
+              <option>HubSpot Automation</option>
+              <option>Zapier & Make Integrations</option>
+              <option>CRM Setup & Cleanup</option>
+              <option>Reporting & Dashboards</option>
+              <option>Sales & CS Operations</option>
+              <option>Monthly Retainer</option>
+              <option>Not sure yet — let's talk</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tell us more</label>
+            <textarea placeholder="What's your current HubSpot situation? What would you like it to look like?"></textarea>
+          </div>
+          <button class="btn-submit" onclick="alert('Form link goes here — swap with your HubSpot embed!')">Send Message →</button>
+          <div class="or-divider">or</div>
+          <a href="#" class="btn-book">📅 Book a Free Discovery Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>The Hub Mechanics</strong> &nbsp;·&nbsp; Agency-level HubSpot. Without the agency bill. &nbsp;·&nbsp; <a href="mailto:hello@thehubmechanics.com">hello@thehubmechanics.com</a></p>
+    <p style="margin-top:0.5rem;">© 2026 The Hub Mechanics. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Fade-up on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
